@@ -1,0 +1,5 @@
+---
+import {polish} from "../lib/polish.js";
+const html=polish(await Astro.slots.render("default"));
+---
+<article class="w" set:html={html}/>

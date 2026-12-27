@@ -1,0 +1,5 @@
+---
+import {postUrl,minutes} from '../lib/site.js';
+const {post}=Astro.props,d=post.data;
+---
+<a class="card" href={postUrl(post.id)} data-id={post.id} data-topic={d.topic}><div class="pic"><canvas data-kind={d.cover} aria-hidden="true"></canvas></div><h3>{d.title}</h3><p>{d.lead}</p><small>{d.tag}, {minutes(post)} мин чтения</small></a>

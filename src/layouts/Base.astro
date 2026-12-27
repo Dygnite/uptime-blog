@@ -1,0 +1,52 @@
+---
+import '@fontsource/unbounded/300.css';
+import '@fontsource/unbounded/400.css';
+import '@fontsource/onest/400.css';
+import '@fontsource/onest/500.css';
+import '@fontsource/onest/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/site.css';
+import {NAME,AUTHOR,url} from '../lib/site.js';
+const {title,description,image='og/home.png',type='website',date,section,noindex=false}=Astro.props;
+const full=title?`${title} — ${NAME}`:`${NAME} — DevOps вместе с ИИ`;
+const abs=p=>new URL(p,Astro.site).href,here=abs(Astro.url.pathname),pic=abs(url(image));
+const ld=type==='article'&&JSON.stringify({'@context':'https://schema.org','@type':'BlogPosting',headline:title,description,datePublished:date.toISOString(),image:pic,url:here,inLanguage:'ru',author:{'@type':'Person',name:AUTHOR,url:abs(url('about/'))}}).replace(/</g,'\\u003c');
+const year=new Date().getFullYear();
+---
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>{full}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content={description}>
+{noindex?<meta name="robots" content="noindex">:<link rel="canonical" href={here}>}
+<meta property="og:site_name" content={NAME}>
+<meta property="og:locale" content="ru_RU">
+<meta property="og:type" content={type}>
+<meta property="og:title" content={title??NAME}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={here}>
+<meta property="og:image" content={pic}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{date&&<meta property="article:published_time" content={date.toISOString()}>}
+{section&&<meta property="article:section" content={section}>}
+<link rel="alternate" type="application/rss+xml" title={NAME} href={url('rss.xml')}>
+<link rel="icon" type="image/svg+xml" href={url('favicon.svg')}>
+{ld&&<script is:inline type="application/ld+json" set:html={ld}/>}
+<script is:inline>
+/* Карточка превращается в статью и обратно. Где браузер этого не умеет, работает обычный переход */
+{const mark=(to,on)=>{let p;try{p=new URL(to).pathname}catch{return}for(const a of document.querySelectorAll('#rows .card'))if(a.pathname===p){a.querySelector('.pic').style.viewTransitionName=on?'pic':'';a.querySelector('h3').style.viewTransitionName=on?'ttl':''}};
+const run=(e,to)=>{if(!e.viewTransition||!to)return;mark(to,true);e.viewTransition.finished.catch(()=>{}).then(()=>mark(to,false))};
+addEventListener('pageswap',e=>run(e,e.activation?.entry?.url));
+addEventListener('pagereveal',e=>run(e,window.navigation?.activation?.from?.url))}
+</script>
+</head>
+<body>
+<nav><div class="w"><a class="logo" href={url('')}><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M24 12C20 6.5 16 3 11.5 3a9 9 0 0 0 0 18C16 21 20 17.5 24 12s8-9 12.5-9a9 9 0 0 1 0 18C32 21 28 17.5 24 12Z"/><path class="run" pathLength="100" d="M24 12C20 6.5 16 3 11.5 3a9 9 0 0 0 0 18C16 21 20 17.5 24 12s8-9 12.5-9a9 9 0 0 1 0 18C32 21 28 17.5 24 12Z"/></svg><span>{NAME}<small>{AUTHOR}</small></span></a><a href={url('#posts')} aria-current={type==='article'?'true':undefined}>Статьи</a><a href={url('about/')} aria-current={here.endsWith('/about/')?'page':undefined}>Обо мне</a></div></nav>
+<slot/>
+<footer><div class="w"><b>{NAME}</b><span>{AUTHOR}, {year}</span><a href={url('#posts')}>Статьи</a><a href={url('about/')}>Обо мне</a><a href={url('rss.xml')}>RSS</a></div></footer>
+</body>
+</html>

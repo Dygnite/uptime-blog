@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import {url,AUTHOR} from '../lib/site.js';
+const about='DevOps-инженер. Путь от строчки кода до работающего сервиса состоит из четырёх частей, и в каждой ИИ может стать помощником.';
+---
+<Base title="Обо мне" description={`${AUTHOR}, ${about}`}>
+<main id="me">
+<section class="me"><div class="w">
+<div class="t"><h1 id="mt" tabindex="-1" style="outline:0">Александр Дьяченко</h1><p>DevOps-инженер. Путь от строчки кода до работающего сервиса состоит из четырёх частей, и в каждой ИИ может стать помощником.</p></div>
+<canvas id="form" aria-hidden="true"></canvas>
+<div id="acts">
+<button type="button"><b>Собираю</b><span>Образы из тонких слоёв. ИИ предлагает правки, пайплайн их проверяет.</span></button>
+<button type="button"><b>Доставляю</b><span>Непрерывный цикл: выкладка, метрики и откат, если стало хуже.</span></button>
+<button type="button"><b>Запускаю</b><span>Инфраструктура как код и кластеры, где узлы держат друг друга.</span></button>
+<button type="button"><b>Наблюдаю</b><span>Метрики и алерты, а рядом ИИ, который первым ищет причину.</span></button>
+</div></div></section>
+<section class="mean"><div class="w"><h2>Почему «Аптайм»</h2>
+<div><p>Аптайм — это время, которое система работает без остановки. За одной цифрой стоят все решения, принятые задолго до сбоя: как собрали, как выкатили, что заметили вовремя. О таких решениях этот блог.</p><a class="btn" href={url("#posts")}>Читать статьи</a></div></div></section>
+</main>
+<script>import "../scripts/figures.js";</script>
+</Base>

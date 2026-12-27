@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import {posts,url,ABOUT} from '../lib/site.js';
+const all=await posts(),topics=['Все',...new Set(all.map(p=>p.data.topic))];
+---
+<Base description={ABOUT}>
+<main id="home">
+<section class="hero" id="top"><canvas id="net" aria-hidden="true"></canvas>
+<div class="w"><h1>DevOps вместе с ИИ</h1>
+<p>Блог о том, как выпускать изменения без страха, быстро находить причины сбоев и держать сервисы в строю. ИИ помогает, решения остаются за человеком.</p>
+<div class="go"><button class="btn" id="hit" type="button">Сломать сеть</button><span id="state" role="status">Все узлы на связи</span></div></div>
+</section>
+
+<section class="w list" id="posts"><h2>Статьи</h2>
+<div class="tools"><input id="q" type="search" placeholder="Поиск по статьям" aria-label="Поиск по статьям" data-index={url('search.json')}><div id="topics">{topics.map((t,i)=><button class="btn" type="button" aria-pressed={i?'false':'true'}>{t}</button>)}</div></div>
+<div class="grid" id="rows">{all.map(p=><Card post={p}/>)}</div>
+<p id="none" hidden>Ничего не нашлось. Попробуйте другое слово или выберите «Все».</p></section>
+<section class="about"><div class="w"><h2>DevOps начинается с основ</h2>
+<div><p>Инструменты приходят и уходят, а привычка спрашивать «почему» остаётся. Надёжная система вырастает из ясной мысли, и только потом из кода.</p><p>Кто всё это пишет, можно узнать на странице <a href={url("about/")}>«Обо мне»</a>.</p></div></div></section>
+</main>
+<script>import "../scripts/home.js";</script>
+</Base>
