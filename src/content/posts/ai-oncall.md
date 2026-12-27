@@ -47,4 +47,4 @@ k8sgpt analyze --filter=Pod --namespace=shop --explain  # с объяснени�
 
 Возьмите десять прошлых инцидентов с известной причиной и дайте агенту те данные, которые были в начале. Посчитайте, сколько раз он нашёл причину, а сколько раз уверенно увёл в сторону. Второе число важнее: ложный след в три часа ночи обходится дороже, чем его отсутствие.
 
-Источники: [HolmesGPT в блоге CNCF](https://www.cncf.io/blog/2026/01/07/holmesgpt-agentic-troubleshooting-built-for-the-cloud-native-era/), [репозиторий K8sGPT](https://github.com/k8sgpt-ai/k8sgpt).
+Источники: [HolmesGPT в блоге CNCF](https://www.cncf.io/blog/2026/01/07/holmesgpt-agentic-troubleshooting-built-for-the-cloud-native-era/), [репозиторий K8sGPT](https://github.com/k8sgpt-ai/k8sgpt), [реестр проектов CNCF](https://github.com/cncf/landscape/blob/master/landscape.yml).
