@@ -15,14 +15,14 @@ order: 7
 Компилятор нужен только на сборке. Во втором этапе берём минимальную базу и копируем туда готовый файл. Пример для Go:
 
 ```
-FROM golang:1.25 AS build
+FROM golang:1.27 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /app ./cmd/server
 
-FROM gcr.io/distroless/static-debian12:nonroot
+FROM gcr.io/distroless/static-debian13:nonroot
 COPY --from=build /app /app
 ENTRYPOINT ["/app"]
 ```
@@ -39,11 +39,13 @@ Docker кэширует слои сверху вниз: если слой изм
 
 ```
 .git
-node_modules
-dist
-*.log
-.env*
+**/node_modules
+**/dist
+**/*.log
+**/.env*
 ```
+
+Приставка `**/` нужна, чтобы правило действовало и во вложенных каталогах. Без неё файл `services/api/.env` попадёт в контекст.
 
 > Удалить секрет следующей командой `RUN rm` нельзя: он останется в предыдущем слое. Передавайте секреты через `RUN --mount=type=secret`.
 
@@ -55,3 +57,5 @@ docker history myapp:latest  # какой слой сколько весит
 ```
 
 У distroless есть цена: внутри нет оболочки, и `docker exec -it … sh` не сработает. В Kubernetes для отладки есть `kubectl debug`, который подключает к поду временный контейнер с инструментами.
+
+Источники: [рекомендации Docker по сборке](https://docs.docker.com/build/building/best-practices/), [секреты при сборке](https://docs.docker.com/build/building/secrets/), [distroless](https://github.com/GoogleContainerTools/distroless).

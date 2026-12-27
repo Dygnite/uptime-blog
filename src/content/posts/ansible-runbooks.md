@@ -31,6 +31,8 @@ Event-Driven Ansible слушает алерты и запускает плей�
           name: playbooks/clean_logs.yml
 ```
 
+Две детали, на которых легко споткнуться. Адрес вебхука в Alertmanager должен содержать путь, например `http://eda:8000/alerts`: запрос на корень не примут. И плейбук запустится только на хосте из метки `instance`, поэтому её значение без порта должно совпадать с именем в inventory. Если имя сервера лежит в другой метке, укажите её в `data_host_path`.
+
 ## Неясное событие: ИИ выбирает из меню
 
 Алерт «выросло время ответа» может означать десять разных вещей. Тут модель полезна, но отвечает она не командой, а названием действия из списка. Ответ проверяет обычный код:
@@ -43,7 +45,10 @@ CATALOG = {
 }
 
 def check(answer: dict, alert_host: str) -> str:
-    action = CATALOG.get(answer.get("action"))
+    name = answer.get("action")
+    if not isinstance(name, str):
+        return "escalate"           # модель вернула не строку
+    action = CATALOG.get(name)
     if action is None:
         return "escalate"           # такого действия нет
     if answer.get("host") != alert_host:

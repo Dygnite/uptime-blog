@@ -38,7 +38,7 @@ terraform show -no-color tfplan   # текст для ревью
 terraform apply tfplan
 ```
 
-> Ищите в плане строку `must be replaced`. Для ресурсов с данными добавьте `prevent_destroy = true` в блок `lifecycle`: план с удалением завершится ошибкой. Файл плана тоже может содержать секреты, храните его как секрет.
+> Ищите в плане строку `must be replaced`. Для ресурсов с данными добавьте `prevent_destroy = true` в блок `lifecycle`: план с удалением завершится ошибкой, пока сам блок ресурса есть в коде. Если убрать блок целиком, защита исчезнет вместе с ним, поэтому для баз включите ещё и защиту от удаления у провайдера. Файл плана тоже может содержать секреты, храните его как секрет.
 
 ## Дробите состояние по радиусу поражения
 
@@ -47,3 +47,5 @@ terraform apply tfplan
 ## Ловите ручные правки
 
 Запускайте план по расписанию с флагом `-detailed-exitcode`. Код 0 означает, что расхождений нет, 1 — ошибку, 2 — что есть изменения. Двойка ночью в основной ветке значит, что кто-то правил ресурсы руками или изменения не применили.
+
+Источники: [состояние в S3](https://developer.hashicorp.com/terraform/language/backend/s3), [terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan), [lifecycle](https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle).

@@ -25,18 +25,20 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: make lint
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
-        with: { go-version-file: go.mod }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
       - run: go test ./...
 ```
 
-Блок `concurrency` отменяет старый запуск, когда в ту же ветку пришёл новый коммит. `setup-go` сам кэширует модули и результаты сборки.
+Блок `concurrency` отменяет старый запуск, когда в ту же ветку пришёл новый коммит. `setup-go` сам кэширует модули и результаты сборки. По умолчанию ключ кэша строится по `go.mod`, поэтому в примере явно указан `go.sum`.
 
 ## Кэшируйте то, что редко меняется
 
@@ -47,3 +49,5 @@ jobs:
 Форматирование и статический анализ занимают секунды, и часть проверок удобно выполнять ещё до отправки, через pre-commit. Тяжёлые сквозные тесты можно оставить для основной ветки.
 
 > Нестабильный тест дороже медленного: он приучает нажимать «перезапустить» не глядя. Уберите его в карантин и заведите задачу с владельцем и сроком.
+
+Источники: [кэш зависимостей](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching), [управление параллельностью](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
