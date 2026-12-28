@@ -13,6 +13,6 @@ export const animate=(step,redraw)=>{steps.add(step);redraws.add(redraw);redraw(
 const tick=now=>{requestAnimationFrame(tick);const dt=max(0,min(.04,(now-last)/1000));last=now;for(const f of steps)f(dt)};
 
 const all=()=>{tone();for(const f of redraws)f()};
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',all);addEventListener('resize',all);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',all);addEventListener('themechange',all);addEventListener('resize',all);
 tone();
 if(!calm)requestAnimationFrame(t=>{last=t;tick(t)});

@@ -44,6 +44,7 @@
 | `src/lib/forms.js` | Формы обложек |
 | `src/scripts` | Анимированная сеть и рисунки |
 | `src/styles/site.css` | Цвета, шрифты, светлая и тёмная темы |
+| `src/layouts/Base.astro` | Шапка, подвал, переключатель темы |
 | `.github/workflows/deploy.yml` | Сборка и публикация |
 
 ## Новая статья

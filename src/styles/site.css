@@ -17,8 +17,10 @@ a{color:inherit;text-underline-offset:4px}button,input{font:inherit;color:inheri
 
 nav{background:var(--ice)}nav .w{display:flex;align-items:center;gap:0 26px;min-height:72px}
 nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;background:linear-gradient(var(--act),var(--act)) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .4s var(--e)}
-nav a:hover{background-size:100% 2px}nav .logo{font:400 20px/1.1 var(--h);margin-right:auto;gap:12px;background:none}.logo svg{flex:none;width:46px;height:24px;overflow:visible;fill:none;stroke-linecap:round}.logo path{stroke:var(--act);stroke-width:2}.logo .run{stroke:var(--hot);stroke-width:6.5;stroke-dasharray:.1 99.9;animation:loop 8s linear infinite}@keyframes loop{to{stroke-dashoffset:-100}}@media(max-width:480px){nav .w{gap:0 16px}nav .logo{gap:9px}.logo svg{width:36px}}@media(max-width:379px){.logo svg{display:none}}nav .logo small{display:block;font:14px/1.3 Onest,system-ui,sans-serif;color:var(--dim)}
+nav a:hover{background-size:100% 2px}nav .logo{font:400 20px/1.1 var(--h);margin-right:auto;gap:12px;background:none}.logo svg{flex:none;width:46px;height:24px;overflow:visible;fill:none;stroke-linecap:round}.logo path{stroke:var(--act);stroke-width:2}.logo .run{stroke:var(--hot);stroke-width:6.5;stroke-dasharray:.1 99.9;animation:loop 8s linear infinite}@keyframes loop{to{stroke-dashoffset:-100}}@media(max-width:480px){nav .w{gap:0 12px}nav a:not(.logo){flex:none;font-size:16px}nav .logo{gap:9px}.logo svg{width:36px}}@media(max-width:379px){.logo svg{display:none}}nav .logo small{display:block;font:14px/1.3 Onest,system-ui,sans-serif;color:var(--dim)}
 nav [aria-current]{background-size:100% 2px}
+#theme{flex:none;width:44px;height:44px;margin-right:-11px;padding:11px;border:0;border-radius:50%;background:none;cursor:pointer;transition:background .3s}#theme:hover{background:var(--band)}
+#theme svg{display:block;width:22px;height:22px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#theme .moon{stroke:light-dark(var(--ink),transparent)}#theme .sun{stroke:light-dark(transparent,var(--ink))}
 #bar{position:fixed;z-index:9;inset:0 0 auto;height:3px;background:var(--act);transform:scaleX(0);transform-origin:0 0}
 
 .hero{position:relative;background:var(--ice);height:clamp(520px,calc(100vh - 72px),700px);overflow:hidden}
@@ -102,4 +104,4 @@ article h2{scroll-margin-top:36px;outline:0}
 #rp{view-transition-name:pic}#rt{view-transition-name:ttl}
 article blockquote{margin:0}article blockquote p{margin:0}
 .lost{padding-block:clamp(60px,10vw,140px)}.lost h1{font-size:clamp(30px,4.1vw,52px);margin-bottom:22px}
-@media(scripting:none){.tools,#hit,#state,.me #acts span::after{display:none}}
+@media(scripting:none){.tools,#theme,#hit,#state,.me #acts span::after{display:none}}
