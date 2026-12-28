@@ -20,6 +20,6 @@ export async function picture({title,tag,cover}){
   for(let i=0;i<34;i++){const k=i/33*2-1;for(let j=0;j<=90;j++){const u=j/90;d+=`${j?'L':'M'}${(u*W).toFixed(1)} ${(h/2+f(u,k,t)*h*.42).toFixed(1)}`}}
   for(let i=0;i<7;i++){const u=(i*.382+t*(.05+i%3*.018))%1,k=((i*.618)%1)*2-1;dots+=`<circle cx="${u*W}" cy="${h/2+f(u,k,t)*h*.42}" r="6"/>`}
   const step=z*1.18,top=h+56+z*.8;
-  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#f7f8f4"/><rect width="1200" height="${h}" fill="#e6ede2"/><path d="${d}" fill="none" stroke="#26332d" stroke-opacity=".5" stroke-width="1.4"/><g fill="#cb8746">${dots}</g><path fill="#26332d" d="${rows.map((r,i)=>line(H,r,70,top+i*step,z)).join('')}"/><path fill="#55645b" d="${line(T,tag?`Аптайм · ${tag}`:'Александр Дьяченко',70,582,28)}"/></svg>`;
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#faf9f5"/><rect width="1200" height="${h}" fill="#f0eee6"/><path d="${d}" fill="none" stroke="#141413" stroke-opacity=".5" stroke-width="1.4"/><g fill="#d97757">${dots}</g><path fill="#141413" d="${rows.map((r,i)=>line(H,r,70,top+i*step,z)).join('')}"/><path fill="#5e5d59" d="${line(T,tag?`Аптайм · ${tag}`:'Александр Дьяченко',70,582,28)}"/></svg>`;
   return sharp(Buffer.from(svg)).png().toBuffer();
 }
