@@ -2,7 +2,7 @@
 export const $=i=>document.getElementById(i);
 export const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const {min,max}=Math;
-export let ink='#26332d',HOT='#cb8746';
+export let ink='#141413',HOT='#d97757';
 const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
 const tone=()=>{const c=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};ink=c('--ink');HOT=c('--hot')};
 export const fit=cv=>{const d=min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight,W=w*d|0,H=h*d|0;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return[c,w,h]};
