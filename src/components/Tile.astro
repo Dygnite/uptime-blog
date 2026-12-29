@@ -1,0 +1,5 @@
+---
+/* Карточка «Базы»: тот же вид, что у карточки статьи, но с любой ссылкой */
+const {href,cover,title,lead,note}=Astro.props;
+---
+<a class="card" href={href}><div class="pic"><canvas data-kind={cover} aria-hidden="true"></canvas></div><h3>{title}</h3><p>{lead}</p>{note&&<small>{note}</small>}</a>

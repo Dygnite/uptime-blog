@@ -3,7 +3,7 @@ title: "GitHub Actions"
 lead: "Автоматизация внутри GitHub: проверки, сборка и публикация по событию."
 group: "Сборка и доставка"
 order: 2
-cover: lanes
+cover: gate
 tags: ["GitHub Actions", "CI/CD"]
 ---
 

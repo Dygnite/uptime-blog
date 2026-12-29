@@ -3,7 +3,7 @@ title: "Jenkins"
 lead: "Сервер автоматизации, который умеет почти всё и требует ухода."
 group: "Сборка и доставка"
 order: 3
-cover: lanes
+cover: braid
 tags: ["CI/CD", "Jenkins"]
 ---
 
