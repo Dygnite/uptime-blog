@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
-import {posts,url,ABOUT} from '../lib/site.js';
-const all=await posts(),topics=['Все',...new Set(all.map(p=>p.data.topic))];
+import {posts,byTopic,url,ABOUT} from '../lib/site.js';
+const groups=byTopic(await posts()),topics=['Все',...groups.map(g=>g.topic)];
 ---
 <Base description={ABOUT}>
 <main id="home">
@@ -14,7 +14,7 @@ const all=await posts(),topics=['Все',...new Set(all.map(p=>p.data.topic))];
 
 <section class="w list" id="posts"><h2>Статьи</h2>
 <div class="tools"><input id="q" type="search" placeholder="Поиск по статьям" aria-label="Поиск по статьям" data-index={url('search.json')}><div id="topics">{topics.map((t,i)=><button class="btn" type="button" aria-pressed={i?'false':'true'}>{t}</button>)}</div></div>
-<div class="grid" id="rows">{all.map(p=><Card post={p}/>)}</div>
+<div id="rows">{groups.map(g=><section class="group"><h3>{g.topic}</h3><div class="grid">{g.items.map(p=><Card post={p} level="h4"/>)}</div></section>)}</div>
 <p id="none" hidden>Ничего не нашлось. Попробуйте другое слово или выберите «Все».</p></section>
 <section class="about"><div class="w"><h2>DevOps начинается с основ</h2>
 <div><p>Инструменты приходят и уходят, а привычка спрашивать «почему» остаётся. Надёжная система вырастает из ясной мысли, и только потом из кода.</p><p>Кто всё это пишет, можно узнать на странице <a href={url("about/")}>«Обо мне»</a>.</p></div></div></section>
