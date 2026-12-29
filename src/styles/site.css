@@ -105,3 +105,17 @@ article h2{scroll-margin-top:36px;outline:0}
 article blockquote{margin:0}article blockquote p{margin:0}
 .lost{padding-block:clamp(60px,10vw,140px)}.lost h1{font-size:clamp(30px,4.1vw,52px);margin-bottom:22px}
 @media(scripting:none){.tools,#theme,#hit,#state,.me #acts span::after{display:none}}
+
+/* База: список технологий и страница технологии */
+#base header{background:var(--ice);padding-block:clamp(44px,6vw,84px)}#base h1{font-size:clamp(30px,4.1vw,52px)}#base header p{max-width:34em;margin:18px 0 0}
+.shelves{padding-block:clamp(16px,2vw,28px) clamp(48px,6vw,92px)}
+.shelves section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px clamp(28px,5vw,70px);padding-block:clamp(30px,4vw,50px)}.shelves section+section{border-top:1px solid var(--line)}
+.shelves h2{font-size:clamp(23px,2.4vw,30px)}.shelves ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 36px}
+.shelves a{display:block;text-decoration:none}.shelves b{font:400 19px/1.3 var(--h);background:linear-gradient(var(--act),var(--act)) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .4s var(--e)}.shelves a:is(:hover,:focus-visible) b{background-size:100% 2px}
+.shelves span{display:block;margin-top:6px;font-size:16px;line-height:1.5;color:var(--dim)}
+@media(max-width:860px){.shelves section,.shelves ul{grid-template-columns:minmax(0,1fr)}.shelves section{gap:22px}}
+article h3{font:600 19px/1.4 Onest,system-ui,sans-serif;letter-spacing:0;margin:30px 0 8px}
+.tech #rm{max-width:34em}.tech .next{padding-bottom:20px!important}
+.turn{display:flex;justify-content:space-between;gap:24px;padding-block:30px 72px}.turn a{font:400 19px/1.3 var(--h);text-decoration:none}.turn a:hover{color:var(--act)}.turn small{display:block;font:15px/1.5 Onest,system-ui,sans-serif;color:var(--dim)}.turn .fwd{margin-left:auto;text-align:right}
+@media(max-width:1179px){.turn{padding-bottom:110px}}
+@media(max-width:420px){nav .w{gap:0 9px;padding-inline:14px}nav .logo small{display:none}nav a:not(.logo){font-size:15px}}

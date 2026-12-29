@@ -1,0 +1,23 @@
+---
+import {render} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Prose from '../../components/Prose.astro';
+import {posts,url} from '../../lib/site.js';
+import {groups,about,baseUrl} from '../../lib/base.js';
+export async function getStaticPaths(){const all=(await groups()).flatMap(g=>g.items),list=await posts();return all.map((tech,i)=>({params:{id:tech.id},props:{tech,prev:all[i-1],next:all[i+1],related:about(tech,list).slice(0,6)}}))}
+const {tech,prev,next,related}=Astro.props,d=tech.data;
+const {Content,headings}=await render(tech),heads=headings.filter(h=>h.depth===2);
+---
+<Base title={`${d.title}: основы и вопросы с собеседований`} description={d.lead}>
+<div id="bar"></div>
+<main id="read" class="tech">
+<a class="btn" id="exit" href={url('base/')}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>Вся база</a>
+<header><canvas id="rp" data-kind={d.cover} aria-hidden="true"></canvas><div class="w"><h1 id="rt">{d.title}</h1><p id="rm">{d.lead}</p></div></header>
+<div id="body"><details id="toc" open><summary>На этой странице</summary><ol><i></i>{heads.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>
+<Prose><Content/></Prose></div>
+{related.length>0&&<section class="w next"><h2>Статьи по теме</h2><div class="grid">{related.map(p=><Card post={p}/>)}</div></section>}
+<div class="w turn">{prev&&<a href={baseUrl(prev.id)}><small>Раньше</small>{prev.data.title}</a>}{next&&<a class="fwd" href={baseUrl(next.id)}><small>Дальше</small>{next.data.title}</a>}</div>
+</main>
+<script>import "../../scripts/article.js";</script>
+</Base>

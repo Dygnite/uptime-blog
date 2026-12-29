@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import {groups,baseUrl} from '../../lib/base.js';
+const all=await groups();
+const lead='Технологии DevOps по порядку: что это, первые команды, частые ошибки и вопросы, которые задают на собеседованиях.';
+---
+<Base title="База" description={lead}>
+<main id="base">
+<header><div class="w"><h1>База</h1><p>{lead}</p></div></header>
+<div class="w shelves">{all.map(g=><section><h2>{g.name}</h2><ul>{g.items.map(t=><li><a href={baseUrl(t.id)}><b>{t.data.title}</b><span>{t.data.lead}</span></a></li>)}</ul></section>)}</div>
+</main>
+</Base>
