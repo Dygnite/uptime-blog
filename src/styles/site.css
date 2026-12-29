@@ -106,3 +106,13 @@ article h2{scroll-margin-top:36px;outline:0}
 article blockquote{margin:0}article blockquote p{margin:0}
 .lost{padding-block:clamp(60px,10vw,140px)}.lost h1{font-size:clamp(30px,4.1vw,52px);margin-bottom:22px}
 @media(scripting:none){.tools,#theme,#hit,#state,.me #acts span::after{display:none}}
+
+/* База: технологии, их статьи и страница технологии */
+#base header{position:relative;background:var(--ice);overflow:hidden}#base header canvas{height:clamp(170px,24vw,300px)}#base header .w{padding-block:18px clamp(34px,5vw,60px)}
+#base h1{font-size:clamp(30px,4.1vw,52px)}#base header p{max-width:34em;margin:16px 0 0}
+.shelf{padding-top:clamp(48px,6vw,84px)}.shelf:last-child{padding-bottom:clamp(48px,6vw,92px)}.shelf h2{font-size:clamp(23px,2.4vw,30px);margin-bottom:22px}
+article h3{font:600 19px/1.4 Onest,system-ui,sans-serif;letter-spacing:0;margin:30px 0 8px}
+.tech #rm{max-width:34em}.tech .next{padding-bottom:20px!important}
+.turn{display:flex;justify-content:space-between;gap:24px;padding-block:30px 72px}.turn a{font:400 19px/1.3 var(--h);text-decoration:none}.turn a:hover{color:var(--act)}.turn small{display:block;font:15px/1.5 Onest,system-ui,sans-serif;color:var(--dim)}.turn .fwd{margin-left:auto;text-align:right}
+@media(max-width:1179px){.turn{padding-bottom:110px}}
+@media(max-width:420px){nav .w{gap:0 9px;padding-inline:14px}nav .logo small{display:none}nav a:not(.logo){font-size:15px}}
