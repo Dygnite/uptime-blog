@@ -7,7 +7,7 @@ export const url=p=>`${base}/${p}`;
 export const postUrl=id=>url(`posts/${id}/`);
 export const posts=async()=>(await getCollection('posts',p=>import.meta.env.DEV||!p.data.draft)).sort((a,b)=>b.data.date-a.data.date||a.data.order-b.data.order);
 /* Темы на главной идут в этом порядке, новые темы встают после них */
-const TOPICS=['ИИ-помощник','Самовосстановление','Фундамент'];
+const TOPICS=['ИИ-помощник','Самовосстановление','Практика'];
 export const byTopic=all=>[...new Set([...TOPICS,...all.map(p=>p.data.topic)])].map(topic=>({topic,items:all.filter(p=>p.data.topic===topic)})).filter(g=>g.items.length);
 export const day=d=>new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d).replace(/\s*г\.$/,'');
 export const plain=html=>html.replace(/<\/?span[^>]*>/g,'').replace(/<[^>]*>/g,' ').replace(/&#x([\da-f]+);/gi,(_,c)=>String.fromCodePoint(parseInt(c,16))).replace(/&#(\d+);/g,(_,c)=>String.fromCodePoint(+c)).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
