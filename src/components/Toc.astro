@@ -1,0 +1,5 @@
+---
+/* Оглавление. items: [{slug,text}], порядок как у заголовков на странице. Отметку раздела ведёт scripts/toc.js */
+const {title,items}=Astro.props;
+---
+{items.length>0&&<details id="toc" open><summary>{title}</summary><ol><i></i>{items.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
