@@ -20,7 +20,7 @@ order: 1
 
 Его копит расширение `pg_stat_statements`. Пропишите его в `shared_preload_libraries`, перезапустите сервер (да, без перезапуска никак) и выполните `CREATE EXTENSION pg_stat_statements`. После этого можно спрашивать:
 
-```
+```sql
 SELECT calls,
        round(total_exec_time::numeric, 1) AS total_ms,
        round(mean_exec_time::numeric, 1)  AS mean_ms,
@@ -32,7 +32,7 @@ LIMIT 10;
 
 В тестовой базе наверх вылез поиск новых заказов клиента, в среднем 88 мс:
 
-```
+```sql
 SELECT id, total, created_at
 FROM orders
 WHERE customer_id = $1 AND status = $2
@@ -46,7 +46,7 @@ LIMIT $3
 
 Для этого есть план запроса, то есть описание, каким путём база ходила за данными. Подставляем живые значения и просим показать:
 
-```
+```sql
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT id, total, created_at
 FROM orders
@@ -59,7 +59,7 @@ LIMIT 20;
 
 Ответ длинный, но интересное всё тут:
 
-```
+```text
 Parallel Seq Scan on orders (actual time=75.576..107.713 rows=0 loops=3)
   Filter: ((customer_id = 4217) AND (status = 'new'::text))
   Rows Removed by Filter: 1000000
@@ -75,7 +75,7 @@ Execution Time: 112.900 ms
 
 План вы ей дадите, но его мало. Нужна ещё структура таблицы вместе с индексами и размером, это `\d+ orders` в psql. И нужно понимать, какие значения лежат в столбцах. Про них база тоже ведёт записи:
 
-```
+```sql
 SELECT attname, n_distinct, most_common_vals, most_common_freqs
 FROM pg_stats
 WHERE tablename = 'orders'
@@ -88,7 +88,7 @@ WHERE tablename = 'orders'
 
 ## Как спросить
 
-```
+```text
 Ты помогаешь разобрать медленный запрос в PostgreSQL 16.
 Ниже запрос, план EXPLAIN (ANALYZE, BUFFERS), структура
 таблицы и статистика столбцов.
@@ -108,7 +108,7 @@ WHERE tablename = 'orders'
 
 Для нашего запроса годный ответ выглядит так:
 
-```
+```sql
 CREATE INDEX CONCURRENTLY orders_new_by_customer
 ON orders (customer_id, created_at DESC)
 WHERE status = 'new';
@@ -120,7 +120,7 @@ WHERE status = 'new';
 
 Прикинуть можно ещё до создания индекса. Расширение HypoPG умеет делать воображаемые индексы: места они не занимают, но планировщик их видит и честно говорит, стал бы такими пользоваться.
 
-```
+```sql
 CREATE EXTENSION hypopg;
 SELECT * FROM hypopg_create_index(
   'CREATE INDEX ON orders (customer_id, created_at DESC) WHERE status = ''new''');
@@ -151,7 +151,7 @@ EXPLAIN SELECT ...;   -- без ANALYZE: индекса на самом деле
 
 Но на вежливость инструмента лучше не рассчитывать. Границу надёжнее провести правами в самой базе и начать с роли, которая видит статистику, но не данные:
 
-```
+```sql
 CREATE ROLE ai_reader LOGIN;
 GRANT pg_read_all_stats TO ai_reader;
 ALTER ROLE ai_reader SET statement_timeout = '5s';
