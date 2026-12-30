@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import Tile from '../../components/Tile.astro';
 import Prose from '../../components/Prose.astro';
+import Back from '../../components/Back.astro';
 import {posts,url,day,minutes} from '../../lib/site.js';
 import {groups,notes,about,baseUrl} from '../../lib/base.js';
 export async function getStaticPaths(){
@@ -18,9 +19,8 @@ const {Content,headings}=await render(entry),heads=headings.filter(h=>h.depth===
 const image=`og/base-${entry.id.replace('/','-')}.png`;
 ---
 <Base title={article?d.title:`${d.title}: с чего начать и где ошибаются`} description={d.lead} image={image} {...(article?{type:'article',date:d.date,section:tech.data.title}:{})}>
-<div id="bar"></div>
 <main id="read" class="tech">
-<a class="btn" id="exit" href={article?baseUrl(tech.id):url('base/')}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>{article?tech.data.title:'Вся база'}</a>
+<Back href={article?baseUrl(tech.id):url('base/')}>{article?`Назад к ${tech.data.title}`:'Вся база'}</Back>
 <header><canvas id="rp" data-kind={d.cover} aria-hidden="true"></canvas><div class="w"><h1 id="rt">{d.title}</h1><p id="rm">{article?<>{tech.data.title}, <time datetime={d.date.toISOString().slice(0,10)}>{day(d.date)}</time>, {minutes(entry)} мин чтения</>:d.lead}</p></div></header>
 <div id="body">{heads.length>0&&<details id="toc" open><summary>{article?'В этой статье':'На этой странице'}</summary><ol><i></i>{heads.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
 <Prose><Content/></Prose></div>
