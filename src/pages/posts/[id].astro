@@ -3,15 +3,15 @@ import {render} from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Card from '../../components/Card.astro';
 import Prose from '../../components/Prose.astro';
+import Back from '../../components/Back.astro';
 import {posts,url,day,minutes} from '../../lib/site.js';
 export async function getStaticPaths(){const all=await posts();return all.map((post,i)=>({params:{id:post.id},props:{post,next:[1,2,3].map(k=>all[(i+k)%all.length]).filter((p,k,a)=>p!==post&&a.indexOf(p)===k)}}))}
 const {post,next}=Astro.props,d=post.data;
 const {Content,headings}=await render(post),heads=headings.filter(h=>h.depth===2);
 ---
 <Base title={d.title} description={d.lead} type="article" date={d.date} section={d.topic} image={`og/${post.id}.png`}>
-<div id="bar"></div>
 <main id="read">
-<a class="btn" id="exit" href={url('#posts')}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>Закрыть статью</a>
+<Back href={url('#posts')}>Все статьи</Back>
 <header><canvas id="rp" data-kind={d.cover} aria-hidden="true"></canvas><div class="w"><h1 id="rt">{d.title}</h1><p id="rm">{d.tag}, <time datetime={d.date.toISOString().slice(0,10)}>{day(d.date)}</time>, {minutes(post)} мин чтения</p></div></header>
 <div id="body">{heads.length>0&&<details id="toc" open><summary>В этой статье</summary><ol><i></i>{heads.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
 <Prose><Content/></Prose></div>
