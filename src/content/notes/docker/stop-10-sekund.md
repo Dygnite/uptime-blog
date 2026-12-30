@@ -20,7 +20,7 @@ order: 1
 
 Возьмём крошечный веб-сервер, который по SIGTERM пишет строчку и выходит:
 
-```
+```python
 import http.server, signal, sys
 
 def bye(*_):
@@ -34,7 +34,7 @@ http.server.ThreadingHTTPServer(
 
 И соберём его двумя способами. Отличается только последняя строка:
 
-```
+```dockerfile
 CMD python server.py            # вариант А
 CMD ["python", "server.py"]     # вариант Б
 ```
@@ -43,7 +43,7 @@ CMD ["python", "server.py"]     # вариант Б
 
 Заглянем, кто сидит под первым номером в варианте А:
 
-```
+```console
 $ docker exec web cat /proc/1/cmdline | tr '\0' ' '
 /bin/sh -c python server.py
 ```
@@ -62,7 +62,7 @@ $ docker exec web cat /proc/1/cmdline | tr '\0' ' '
 
 Тогда смотрите в скрипт запуска. Обычная история:
 
-```
+```bash
 #!/bin/sh
 echo "готовлю окружение"
 python server.py
@@ -70,7 +70,7 @@ python server.py
 
 `CMD ["./start.sh"]` написан правильно, но первым процессом стал сам скрипт. Опять 10,1 секунды и 137, уже и на Alpine. Лечится одним словом:
 
-```
+```bash
 exec python server.py
 ```
 
@@ -82,7 +82,7 @@ exec python server.py
 
 Правильный путь — научить приложение закрываться. Если код чужой, есть обходной:
 
-```
+```bash
 docker run --init myimage
 ```
 
