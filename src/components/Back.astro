@@ -1,5 +1,5 @@
 ---
-/* Полоса под шапкой: выход из статьи и ход чтения. Прилипает к верху экрана и видна до конца страницы */
+/* Выход из статьи. На широком экране стоит под оглавлением, на узком это круглая кнопка со стрелкой в углу */
 const {href}=Astro.props;
 ---
-<div id="back"><div class="w"><a id="exit" href={href}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2.5M7.5 3l-5 5 5 5"/></svg><slot/></a></div><div id="bar"></div></div>
+<a id="exit" href={href}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2.5M7.5 3l-5 5 5 5"/></svg><span><slot/></span></a>
