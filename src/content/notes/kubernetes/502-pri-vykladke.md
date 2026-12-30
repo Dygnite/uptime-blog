@@ -16,7 +16,7 @@ Rolling update обещает, что пользователи ничего не
 
 Подсказка называется readiness-проба:
 
-```
+```yaml
 readinessProbe:
   httpGet:
     path: /ready
@@ -39,7 +39,7 @@ readinessProbe:
 
 Лечится паузой перед SIGTERM:
 
-```
+```yaml
 spec:
   terminationGracePeriodSeconds: 45
   containers:
@@ -62,7 +62,7 @@ spec:
 
 ## И сама стратегия
 
-```
+```yaml
 strategy:
   rollingUpdate:
     maxUnavailable: 0
@@ -75,7 +75,7 @@ strategy:
 
 Не ждать настоящей выкладки, а устроить её. В одном окне запросы по кругу:
 
-```
+```bash
 while true; do
   curl -s -o /dev/null -m 3 -w '%{http_code}\n' https://shop.example.com/
   sleep 0.1
@@ -84,7 +84,7 @@ done | grep --line-buffered -v 200
 
 В другом перезапуск:
 
-```
+```bash
 kubectl rollout restart deploy/shop -n shop
 kubectl rollout status deploy/shop -n shop
 ```

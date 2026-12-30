@@ -14,7 +14,7 @@ order: 2
 
 `docker kill` убивает процесс сразу, без прощаний. Примерно как пропавшее питание.
 
-```
+```console
 $ redis-cli DBSIZE
 50
 $ docker kill redis && docker start redis
@@ -24,7 +24,7 @@ $ redis-cli DBSIZE
 
 Ноль. А теперь то же самое, но через обычный `docker stop`:
 
-```
+```console
 $ redis-cli DBSIZE
 50
 ```
@@ -35,7 +35,7 @@ $ redis-cli DBSIZE
 
 По умолчанию Redis делает снимки, это называется RDB. Когда именно, видно в настройках:
 
-```
+```console
 $ redis-cli CONFIG GET save
 save
 3600 1 300 100 60 10000
@@ -45,7 +45,7 @@ save
 
 Сколько вы потеряете прямо сейчас, подскажет одно число:
 
-```
+```console
 $ redis-cli INFO persistence | grep rdb_changes
 rdb_changes_since_last_save:50
 ```
@@ -64,7 +64,7 @@ AOF записывает каждое изменение в файл. Включ
 
 Допустим, Redis давно работает со снимками. Вы прочитали про AOF, вписали `appendonly yes` в конфигурацию и перезапустили. Логично же? Смотрим:
 
-```
+```console
 $ redis-cli DBSIZE
 0
 ```
@@ -77,7 +77,7 @@ $ redis-cli DBSIZE
 
 Правильный порядок другой. Сначала на живом сервере:
 
-```
+```bash
 redis-cli CONFIG SET appendonly yes
 ```
 

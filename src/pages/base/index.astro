@@ -4,7 +4,7 @@ import Tile from '../../components/Tile.astro';
 import {groups,notes,count,baseUrl} from '../../lib/base.js';
 import {minutes} from '../../lib/site.js';
 const all=await groups(),list=await notes(),fresh=list.slice(0,6);
-const lead='Технологии DevOps без лишней теории: как устроено, какие команды нужны в первый день, где обычно ошибаются и о чём спрашивают на собеседованиях.';
+const lead='Технологии DevOps без лишней теории: как устроено, какие команды нужны в первый день и где обычно ошибаются.';
 ---
 <Base title="База" description={lead} image="og/base.png">
 <main id="base">
