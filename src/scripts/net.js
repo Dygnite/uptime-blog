@@ -5,10 +5,12 @@ const net=$('net'),N=430,nodes=[],links=[],near=[],pulses=[],ptr={x:-1e4,y:-1e4}
 for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.399963;nodes.push({x:r*cos(a),y,z:r*sin(a),ox:0,oy:0,vx:0,vy:0,off:0});near.push([])}
 nodes.forEach((a,i)=>{nodes.map((b,j)=>[(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2,j]).sort((p,q)=>p[0]-q[0]).slice(1,6).forEach(([,j])=>{if(!near[i].includes(j)){near[i].push(j);near[j].push(i);links.push([i,j])}})});
 for(let i=0;i<22;i++){const a=i*19%N;pulses.push({a,b:near[a][0],p:i/22})}
+/* Сеть справа от текста, а не под ним: те же условия, что у .hero в site.css */
+const beside=matchMedia('(min-width:861px),(orientation:landscape) and (max-height:500px) and (min-width:640px)');
 let says=[],T=2,hitAt=0,down=0,R=0,cx=0,cy=0;
 function drawNet(dt){
   const[c,w,h]=fit(net);if(!w)return;
-  const wide=w>860;R=wide?min(h*.44,w*.27):min(w*.41,h*.235);cx=wide?w*.735:w/2;cy=wide?h*.5:h-R-26;
+  const wide=beside.matches;R=wide?min(h*.44,w*.27):min(w*.41,h*.235);cx=wide?w*.735:w/2;cy=wide?h*.5:h-R-26;
   T+=dt;const a=T*.09,ca=cos(a),sa=sin(a),br=1+.018*sin(T*.9);let left=0;
   for(const n of nodes){
     const X=n.x*ca+n.z*sa,Z=n.z*ca-n.x*sa,Y=n.y*.94-Z*.34,D=Z*.94+n.y*.34,s=R*br*(1+D*.12);
