@@ -10,5 +10,5 @@ export const posts=async()=>(await getCollection('posts',p=>import.meta.env.DEV|
 const TOPICS=['ИИ-помощник','Самовосстановление','Фундамент'];
 export const byTopic=all=>[...new Set([...TOPICS,...all.map(p=>p.data.topic)])].map(topic=>({topic,items:all.filter(p=>p.data.topic===topic)})).filter(g=>g.items.length);
 export const day=d=>new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(d).replace(/\s*г\.$/,'');
-export const plain=html=>html.replace(/<[^>]*>/g,' ').replace(/&#x([\da-f]+);/gi,(_,c)=>String.fromCodePoint(parseInt(c,16))).replace(/&#(\d+);/g,(_,c)=>String.fromCodePoint(+c)).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+export const plain=html=>html.replace(/<\/?span[^>]*>/g,'').replace(/<[^>]*>/g,' ').replace(/&#x([\da-f]+);/gi,(_,c)=>String.fromCodePoint(parseInt(c,16))).replace(/&#(\d+);/g,(_,c)=>String.fromCodePoint(+c)).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 export const minutes=p=>Math.max(1,Math.round(plain(p.rendered.html).split(' ').length/110));
