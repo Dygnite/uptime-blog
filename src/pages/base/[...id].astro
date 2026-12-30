@@ -19,10 +19,11 @@ const {Content,headings}=await render(entry),heads=headings.filter(h=>h.depth===
 const image=`og/base-${entry.id.replace('/','-')}.png`;
 ---
 <Base title={article?d.title:`${d.title}: с чего начать и где ошибаются`} description={d.lead} image={image} {...(article?{type:'article',date:d.date,section:tech.data.title}:{})}>
+<div id="bar"></div>
 <main id="read" class="tech">
-<Back href={article?baseUrl(tech.id):url('base/')}>{article?`Назад к ${tech.data.title}`:'Вся база'}</Back>
 <header><canvas id="rp" data-kind={d.cover} aria-hidden="true"></canvas><div class="w"><h1 id="rt">{d.title}</h1><p id="rm">{article?<>{tech.data.title}, <time datetime={d.date.toISOString().slice(0,10)}>{day(d.date)}</time>, {minutes(entry)} мин чтения</>:d.lead}</p></div></header>
-<div id="body">{heads.length>0&&<details id="toc" open><summary>{article?'В этой статье':'На этой странице'}</summary><ol><i></i>{heads.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
+<div id="body"><div id="side">{heads.length>0&&<details id="toc" open><summary>{article?'В этой статье':'На этой странице'}</summary><ol><i></i>{heads.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
+<Back href={article?baseUrl(tech.id):url('base/')}>{article?`Назад к ${tech.data.title}`:'Вся база'}</Back></div>
 <Prose><Content/></Prose></div>
 {own.length>0&&<section class="w next"><h2>{article?'Читать дальше':`Статьи: ${d.title}`}</h2><div class="grid">{own.map(({note:n,tech:t})=><Tile href={baseUrl(n.id)} cover={n.data.cover} title={n.data.title} lead={n.data.lead} note={`${t.data.title}, ${day(n.data.date)}`}/>)}</div></section>}
 {related.length>0&&<section class="w next"><h2>Из блога по теме</h2><div class="grid">{related.map(p=><Card post={p}/>)}</div></section>}

@@ -10,10 +10,11 @@ const {post,next}=Astro.props,d=post.data;
 const {Content,headings}=await render(post),heads=headings.filter(h=>h.depth===2);
 ---
 <Base title={d.title} description={d.lead} type="article" date={d.date} section={d.topic} image={`og/${post.id}.png`}>
+<div id="bar"></div>
 <main id="read">
-<Back href={url('#posts')}>Все статьи</Back>
 <header><canvas id="rp" data-kind={d.cover} aria-hidden="true"></canvas><div class="w"><h1 id="rt">{d.title}</h1><p id="rm">{d.tag}, <time datetime={d.date.toISOString().slice(0,10)}>{day(d.date)}</time>, {minutes(post)} мин чтения</p></div></header>
-<div id="body">{heads.length>0&&<details id="toc" open><summary>В этой статье</summary><ol><i></i>{heads.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
+<div id="body"><div id="side">{heads.length>0&&<details id="toc" open><summary>В этой статье</summary><ol><i></i>{heads.map(h=><li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></details>}
+<Back href={url('#posts')}>Все статьи</Back></div>
 <Prose><Content/></Prose></div>
 <section class="w next"><h2>Читать дальше</h2><div class="grid" id="next">{next.map(p=><Card post={p}/>)}</div></section>
 </main>
