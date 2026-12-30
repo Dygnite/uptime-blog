@@ -17,7 +17,7 @@ const {tech,entry,article,prev,next,own,related=[]}=Astro.props,d=entry.data;
 const {Content,headings}=await render(entry),heads=headings.filter(h=>h.depth===2);
 const image=`og/base-${entry.id.replace('/','-')}.png`;
 ---
-<Base title={article?d.title:`${d.title}: основы и вопросы с собеседований`} description={d.lead} image={image} {...(article?{type:'article',date:d.date,section:tech.data.title}:{})}>
+<Base title={article?d.title:`${d.title}: с чего начать и где ошибаются`} description={d.lead} image={image} {...(article?{type:'article',date:d.date,section:tech.data.title}:{})}>
 <div id="bar"></div>
 <main id="read" class="tech">
 <a class="btn" id="exit" href={article?baseUrl(tech.id):url('base/')}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg>{article?tech.data.title:'Вся база'}</a>
