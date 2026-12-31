@@ -1,8 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
-import {posts,byTopic,url,ABOUT} from '../lib/site.js';
-const groups=byTopic(await posts()),topics=['Все',...groups.map(g=>g.topic)];
+import Tile from '../components/Tile.astro';
+import {posts,byTopic,url,day,ABOUT} from '../lib/site.js';
+import {notes,filters,baseUrl} from '../lib/base.js';
+const blog=await posts(),base=await notes(),groups=byTopic(blog),topics=['Все',...groups.map(g=>g.topic)];
+const techs=await filters(blog,base),techsOf=p=>techs.filter(t=>t.posts.includes(p)).map(t=>t.id).join(' ');
 ---
 <Base description={ABOUT}>
 <main id="home">
@@ -13,9 +16,9 @@ const groups=byTopic(await posts()),topics=['Все',...groups.map(g=>g.topic)];
 </section>
 
 <section class="w list" id="posts"><h2>Статьи</h2>
-<div class="tools"><input id="q" type="search" placeholder="Поиск по статьям" aria-label="Поиск по статьям" data-index={url('search.json')}><div id="topics">{topics.map((t,i)=><button class="btn" type="button" aria-pressed={i?'false':'true'}>{t}</button>)}</div></div>
-<div id="rows">{groups.map(g=><section class="group"><h3>{g.topic}</h3><div class="grid">{g.items.map(p=><Card post={p} level="h4"/>)}</div></section>)}</div>
-<p id="none" hidden>Ничего не нашлось. Попробуйте другое слово или выберите «Все».</p></section>
+<div class="tools"><input id="q" type="search" placeholder="Поиск по статьям" aria-label="Поиск по статьям" data-index={url('search.json')}><div id="topics">{topics.map((t,i)=><button class="btn" type="button" aria-pressed={i?'false':'true'}>{t}</button>)}</div><div id="techs" role="group" aria-label="Технологии">{techs.map(t=><button type="button" data-tech={t.id} aria-pressed="false">{t.name}</button>)}</div></div>
+<div id="rows">{groups.map(g=><section class="group"><h3>{g.topic}</h3><div class="grid">{g.items.map(p=><Card post={p} level="h4" tech={techsOf(p)}/>)}</div></section>)}<section class="group" id="notes" hidden><h3>Из «Базы»</h3><div class="grid">{base.map(({note:n,tech:t})=><Tile href={baseUrl(n.id)} cover={n.data.cover} title={n.data.title} lead={n.data.lead} note={`${t.data.title}, ${day(n.data.date)}`} level="h4" id={n.id} tech={t.id}/>)}</div></section></div>
+<p id="none" hidden>Ничего не нашлось. Попробуйте другое слово, выберите «Все» или снимите технологию.</p></section>
 <section class="about"><div class="w"><h2>DevOps начинается с основ</h2>
 <div><p>Инструменты приходят и уходят, а привычка спрашивать «почему» остаётся. Надёжная система вырастает из ясной мысли, и только потом из кода.</p><p>Коротко о каждой технологии, первые команды и обычные грабли собраны в разделе <a href={url("base/")}>«База»</a>.</p><p>Кто всё это пишет, можно узнать на странице <a href={url("about/")}>«Обо мне»</a>.</p></div></div></section>
 </main>
