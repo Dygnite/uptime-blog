@@ -54,7 +54,7 @@ addEventListener('storage',()=>show(saved()));addEventListener('pageshow',e=>{if
 </script>
 <script is:inline>
 /* Карточка превращается в статью и обратно. Где браузер этого не умеет, работает обычный переход */
-{const mark=(to,on)=>{let p;try{p=new URL(to).pathname}catch{return}for(const a of document.querySelectorAll('#rows .card'))if(a.pathname===p){a.querySelector('.pic').style.viewTransitionName=on?'pic':'';a.querySelector('h3').style.viewTransitionName=on?'ttl':''}};
+{const mark=(to,on)=>{let p;try{p=new URL(to).pathname}catch{return}for(const a of document.querySelectorAll('#rows .card'))if(a.pathname===p){a.querySelector('.pic').style.viewTransitionName=on?'pic':'';a.querySelector('h3,h4').style.viewTransitionName=on?'ttl':''}};
 const run=(e,to)=>{if(!e.viewTransition||!to)return;mark(to,true);e.viewTransition.finished.catch(()=>{}).then(()=>mark(to,false))};
 addEventListener('pageswap',e=>run(e,e.activation?.entry?.url));
 addEventListener('pagereveal',e=>run(e,window.navigation?.activation?.from?.url))}
