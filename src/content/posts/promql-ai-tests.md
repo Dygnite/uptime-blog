@@ -144,6 +144,6 @@ histogram_quantile(0.95,
 
 Файл с тестами положите в репозиторий рядом с правилами и запускайте `promtool test rules` в пайплайне. Через полгода кто-нибудь, человек или ИИ, решит этот запрос «немного упростить». И тест его остановит.
 
-А если нужно решить, на какие числа вообще стоит будить людей, об этом есть [отдельный разговор про алерты](../useful-alerts/).
+А если нужно решить, на какие числа вообще стоит будить людей, об этом есть [отдельный разговор про алерты](../../base/prometheus/useful-alerts/).
 
 Источники: [тесты правил в Prometheus](https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/), [операторы и сопоставление меток](https://prometheus.io/docs/prometheus/latest/querying/operators/), [функции rate и histogram_quantile](https://prometheus.io/docs/prometheus/latest/querying/functions/).
