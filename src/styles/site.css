@@ -44,6 +44,11 @@ nav [aria-current]{background-size:100% 2px}
 .tools input{flex:1 1 250px;height:48px;padding:0 22px;font-size:16px;background:none;border:1.5px solid var(--line);border-radius:24px}
 .tools input:hover{border-color:var(--ink)}.tools input::placeholder{color:var(--dim);opacity:1}
 #topics{display:flex;flex-wrap:wrap;gap:8px}
+/* Технологии: ряд поменьше под темами. На телефоне не переносится, а листается вбок */
+#techs{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+#techs button{flex:none;min-height:44px;padding:0 16px;font-size:15px;border:1.5px solid var(--line);border-radius:22px;background:none;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+@media(hover:hover){#techs button:hover{border-color:var(--ink)}}#techs button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--on)}
+@media(max-width:600px){#techs{flex-basis:calc(100% + 2 * max(18px,4vw));flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(18px,4vw));padding:4px max(18px,4vw);scroll-padding-inline:max(18px,4vw)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:44px 28px}
 .group+.group{margin-top:clamp(52px,6vw,80px)}.group>h3{font-size:clamp(23px,2.4vw,30px);margin-bottom:22px}
 .card{text-decoration:none;display:block}
